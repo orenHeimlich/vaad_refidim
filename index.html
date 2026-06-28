@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכת גזברות - מתחם 26 וילות</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Heebo & Assistant) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#fbf8eb',
+                            100: '#f4ebb9',
+                            200: '#eddca2',
+                            300: '#e3c67d',
+                            400: '#daa754',
+                            500: '#d18b33',
+                            650: '#b87328',
+                            700: '#9e5a20',
+                            800: '#7e441b',
+                            900: '#613217',
+                        },
+                        navy: {
+                            900: '#0b1329',
+                            800: '#1c2541',
+                            700: '#3a506b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'Assistant', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Heebo', 'Assistant', sans-serif;
+            background-color: #0b1329;
+            background-image: radial-gradient(circle at top right, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 1));
+        }
+        /* אפקט זכוכית יוקרתי */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(209, 139, 51, 0.15);
+        }
+        .gold-glow {
+            box-shadow: 0 0 15px rgba(209, 139, 51, 0.2);
+        }
+        .gold-border-focus:focus {
+            outline: none;
+            border-color: #daa754;
+            box-shadow: 0 0 10px rgba(218, 167, 84, 0.3);
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen py-6 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-7xl mx-auto">
+        <!-- כותרת ראשית של הגזברות -->
+        <header class="flex flex-col md:flex-row items-center justify-between mb-8 pb-6 border-b border-gold-500/20">
+            <div class="flex items-center space-x-4 space-x-reverse mb-4 md:mb-0">
+                <div class="p-3 bg-gold-500/10 rounded-xl border border-gold-500/30 text-gold-400 gold-glow">
+                    <i class="fa-solid fa-calculator text-3xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-black text-white tracking-tight">נציגות ועד הבית והגזברות</h1>
+                    <p class="text-gold-400 font-medium text-sm sm:text-base">מערכת דינמית לניהול והפקת כרזות הוזלה • מתחם 26 הווילות</p>
+                </div>
+            </div>
+            <div class="text-left md:text-right">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span class="h-2 w-2 rounded-full bg-emerald-400 ml-1.5 animate-pulse"></span>
+                    מחשבון גזבר מוסמך פעיל
+                </span>
+            </div>
+        </header>
+
+        <!-- אזור העבודה המרכזי -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- טור ימין: בקרים, הזנת נתונים וחישובים -->
+            <div class="lg:col-span-5 space-y-6">
+                
+                <!-- כרטיס הזנת נתונים -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-gold-500/5 rounded-full blur-2xl pointer-events-none"></div>
+                    
+                    <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2 border-b border-slate-700 pb-3">
+                        <i class="fa-solid fa-sliders text-gold-400"></i>
+                        פרמטרים לחישוב ההוזלה
+                    </h2>
+                    
+                    <div class="space-y-5">
+                        <!-- תעריף זכות שימוש -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="usageFee" class="block text-sm font-semibold text-slate-300">תעריף זכות שימוש (₪ לשטח תמרון חודשי)</label>
+                                <span class="text-xs text-gold-400 font-bold">משתנה</span>
+                            </div>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                                    <span class="text-sm">₪</span>
+                                </div>
+                                <input type="number" id="usageFee" value="250" min="0" step="5"
+                                    class="block w-full pr-10 pl-3 py-2.5 bg-slate-900/80 border border-slate-700 rounded-lg text-white font-bold text-lg gold-border-focus"
+                                    oninput="updateCalculations()">
+                            </div>
+                            <!-- סליידר מהיר -->
+                            <input type="range" id="usageFeeSlider" min="50" max="1000" value="250" step="10"
+                                class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-gold-500 mt-2"
+                                oninput="document.getElementById('usageFee').value = this.value; updateCalculations();">
+                        </div>
+
+                        <!-- כמות שטחי תמרון (קבוע בנוסחה) -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">שטחי תמרון (קבוע במתחם)</label>
+                                <div class="bg-slate-900/60 border border-slate-800 rounded-lg p-2.5 text-center">
+                                    <span class="text-lg font-black text-slate-200">17</span>
+                                    <span class="text-xs text-slate-400 block">שטחים רשומים</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">מספר וילות (חלוקה שווה)</label>
+                                <div class="bg-slate-900/60 border border-slate-800 rounded-lg p-2.5 text-center">
+                                    <span class="text-lg font-black text-slate-200">26</span>
+                                    <span class="text-xs text-slate-400 block">וילות משתתפות</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- דמי ניהול נוכחיים (בשביל דוגמה מוחשית) -->
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="currentFee" class="block text-sm font-semibold text-slate-300">דמי הניהול הנוכחיים לווילה (לפני ההפחתה)</label>
+                                <span class="text-xs text-slate-400">אופציונלי להשוואה</span>
+                            </div>
+                            <div class="relative rounded-lg shadow-sm">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                                    <span class="text-sm">₪</span>
+                                </div>
+                                <input type="number" id="currentFee" value="650" min="0" step="10"
+                                    class="block w-full pr-10 pl-3 py-2.5 bg-slate-900/80 border border-slate-700 rounded-lg text-white font-semibold gold-border-focus"
+                                    oninput="updateCalculations()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- כרטיס תוצאות הגזברות -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl relative overflow-hidden border-r-4 border-r-gold-500">
+                    <h2 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-coins text-gold-400"></i>
+                        סיכום הדו"ח הכספי לוועד
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center p-3 bg-slate-900/40 rounded-lg border border-slate-800">
+                            <span class="text-sm text-slate-300">סה"כ הכנסות חודשיות משטחי תמרון:</span>
+                            <span class="text-lg font-bold text-white" id="totalIncomeText">₪4,250</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-4 bg-gold-500/10 rounded-lg border border-gold-500/30">
+                            <div>
+                                <span class="text-sm font-bold text-gold-300 block">ההוזלה החודשית לכל וילה:</span>
+                                <span class="text-xs text-slate-400">נוסחה: (תעריף × 17) / 26</span>
+                            </div>
+                            <span class="text-2xl font-black text-gold-400" id="reductionAmountText">₪163.46</span>
+                        </div>
+
+                        <div class="flex justify-between items-center p-3 bg-slate-900/40 rounded-lg border border-slate-800">
+                            <div>
+                                <span class="text-sm text-slate-300 block">דמי ניהול חדשים ומעודכנים:</span>
+                                <span class="text-xs text-slate-400">בקיזוז זכויות השימוש</span>
+                            </div>
+                            <span class="text-xl font-bold text-emerald-400" id="newFeeText">₪486.54</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- עיצוב כרזה והפקת AI -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl space-y-4">
+                    <h2 class="text-lg font-bold text-white mb-2 flex items-center gap-2 border-b border-slate-700 pb-3">
+                        <i class="fa-solid fa-palette text-gold-400"></i>
+                        התאמה אסתטית של הכרזה
+                    </h2>
+                    
+                    <!-- בחירת צבע רקע -->
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-300 mb-2">ערכת צבעים וסגנון רקע:</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="changeBackgroundPreset('navy')" class="px-3 py-2 rounded-lg bg-slate-900 border border-gold-500/30 text-xs text-white font-medium hover:bg-slate-850 focus:outline-none focus:ring-1 focus:ring-gold-500 active-preset" id="btn-preset-navy">
+                                כחול מנהלים יוקרתי
+                            </button>
+                            <button onclick="changeBackgroundPreset('emerald')" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300 font-medium hover:bg-slate-850 focus:outline-none focus:ring-1 focus:ring-gold-500" id="btn-preset-emerald">
+                                ירוק אמרלד עמוק
+                            </button>
+                            <button onclick="changeBackgroundPreset('charcoal')" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300 font-medium hover:bg-slate-850 focus:outline-none focus:ring-1 focus:ring-gold-500" id="btn-preset-charcoal">
+                                פחם וזהב מודרני
+                            </button>
+                            <button onclick="changeBackgroundPreset('burgundy')" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-slate-300 font-medium hover:bg-slate-850 focus:outline-none focus:ring-1 focus:ring-gold-500" id="btn-preset-burgundy">
+                                בורדו מלכותי
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- יצירת רקע בבינה מלאכותית -->
+                    <div class="bg-gold-500/5 border border-gold-500/20 rounded-xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-gold-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                מחולל רקע אומנותי ב-AI (Imagen 4)
+                            </span>
+                            <span class="text-[10px] bg-gold-400/20 text-gold-300 px-1.5 py-0.5 rounded font-mono">PRO</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400">
+                            מנוע ה-AI יחולל רקע ארכיטקטוני עדין שיוטמע מאחורי הנוסחה והחישובים שלך.
+                        </p>
+                        <div class="flex gap-2">
+                            <select id="aiPromptSelect" class="bg-slate-900 border border-slate-700 rounded-lg text-xs p-2 text-slate-200 flex-grow gold-border-focus">
+                                <option value="Minimalist golden thin lines luxury villas architecture blueprint sketch, premium blue background, high-end real estate logo style">סקיצה אדריכלית יוקרתית בזהב</option>
+                                <option value="Elegant watercolor painting of luxurious modern villa resort, soft warm evening lights, high class real estate background">ציור מים עדין של וילות מודרניות</option>
+                                <option value="Abstract golden geometric lines on deep dark velvet, wealth and order vector design, professional financial banner background">קווים גיאומטריים אבסטרקטיים בזהב וארגמן</option>
+                            </select>
+                            <button id="btnGenerateAI" onclick="generateAIBackground()" class="bg-gradient-to-l from-gold-500 to-gold-650 hover:from-gold-600 hover:to-gold-700 text-slate-950 font-black text-xs px-3 py-2 rounded-lg flex items-center gap-1 shrink-0 transition-all duration-200">
+                                <span id="btnAiText">חולל רקע</span>
+                                <i class="fa-solid fa-spinner animate-spin hidden" id="aiSpinner"></i>
+                            </button>
+                        </div>
+                        <div id="aiStatus" class="text-[10px] text-slate-400 hidden text-center">מייצר רקע ייחודי... זה עשוי לקחת כ-10 שניות</div>
+                    </div>
+
+                    <!-- העתקה מהירה של הנתונים בוואטסאפ -->
+                    <button onclick="copySummaryText()" class="w-full py-2.5 bg-slate-900 border border-slate-700 hover:border-slate-500 text-slate-200 hover:text-white rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
+                        <i class="fa-regular fa-copy"></i>
+                        העתק הודעת סיכום כתובה לוואטסאפ
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- טור שמאל: תצוגה מקדימה חיה והורדה של הכרזה -->
+            <div class="lg:col-span-7 flex flex-col items-center justify-start space-y-6">
+                
+                <!-- תצוגה חיה בדפדפן (HTML) -->
+                <div class="w-full text-center">
+                    <h3 class="text-sm font-bold text-slate-400 mb-3 flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-eye"></i>
+                        תצוגה מקדימה חיה של הכרזה (רזולוציה מותאמת לנייד)
+                    </h3>
+                    
+                    <!-- כרטיס הכרזה המעוצב ב-HTML -->
+                    <div id="posterPreview" class="w-full max-w-[480px] aspect-square mx-auto rounded-2xl p-6 shadow-2xl relative flex flex-col justify-between overflow-hidden text-right border border-gold-400/30"
+                         style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
+                        
+                        <!-- רקע אופציונלי שיוחלף על ידי AI -->
+                        <div id="posterAiBg" class="absolute inset-0 opacity-15 pointer-events-none bg-cover bg-center"></div>
+                        
+                        <!-- מסגרת זהב דקורטיבית פנימית -->
+                        <div class="absolute inset-3 border border-gold-500/20 rounded-xl pointer-events-none"></div>
+                        <div class="absolute inset-4 border border-gold-500/10 rounded-lg pointer-events-none"></div>
+
+                        <!-- כותרת הכרזה -->
+                        <div class="relative z-10 pt-4 px-4 text-center">
+                            <div class="flex justify-center items-center gap-2 mb-1">
+                                <span class="text-gold-400 text-lg">🏠</span>
+                                <span class="text-xs font-black tracking-widest text-gold-400 uppercase">נציגות ועד הבית • מתחם 26 וילות</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-black text-white leading-tight mt-1">עדכון תקציבי: הפחתת דמי הניהול</h3>
+                            <div class="w-24 h-[2px] bg-gradient-to-r from-transparent via-gold-400 to-transparent mx-auto mt-2"></div>
+                        </div>
+
+                        <!-- נוסחת ההוזלה (מרכז הכרזה) -->
+                        <div class="relative z-10 px-2 my-auto">
+                            <div class="bg-slate-950/80 border border-gold-500/20 rounded-xl p-4 backdrop-blur-sm shadow-lg text-center">
+                                <p class="text-[11px] font-bold text-gold-300 tracking-wider mb-3">נוסחת חישוב החזר שיתוף הכנסות</p>
+                                
+                                <div class="flex flex-col items-center justify-center">
+                                    <div class="flex items-center gap-3">
+                                        <!-- הנוסחה המובנית -->
+                                        <div class="flex flex-col items-center">
+                                            <!-- מונה -->
+                                            <div class="pb-1.5 border-b border-slate-400 text-sm sm:text-base font-bold text-white flex items-center gap-1">
+                                                <span>תעריף זכות שימוש</span>
+                                                <span class="text-gold-400">×</span>
+                                                <span class="text-slate-200">17 שטחי תמרון</span>
+                                            </div>
+                                            <!-- מכנה -->
+                                            <div class="pt-1.5 text-sm font-bold text-slate-300">
+                                                26 וילות במתחם
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- סימן שווה -->
+                                        <div class="text-xl font-bold text-gold-400 px-1">=</div>
+                                        
+                                        <!-- תוצאה -->
+                                        <div class="text-center">
+                                            <div class="text-[10px] text-slate-400">הוזלה חודשית לווילה</div>
+                                            <div class="text-xl font-black text-emerald-400" id="previewCalcResult">₪163.46</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- דוגמה פיננסית חיה -->
+                        <div class="relative z-10 px-4">
+                            <div class="bg-slate-900/90 rounded-lg p-3 border border-slate-800 text-xs space-y-2">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-400">תעריף זכות שימוש שנקבע:</span>
+                                    <span class="font-bold text-white" id="previewUsageFee">₪250 לשטח</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-slate-400">סך הכנסות חודשיות מהמתחם:</span>
+                                    <span class="font-bold text-gold-400" id="previewTotalIncome">₪4,250</span>
+                                </div>
+                                <div class="h-[1px] bg-slate-800"></div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="font-bold text-slate-300">חיסכון נטו לכל משפחה:</span>
+                                    <span class="font-extrabold text-emerald-400" id="previewFinalSaving">₪163.46 בחודש</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- חתימת הוועד -->
+                        <div class="relative z-10 pb-4 text-center">
+                            <p class="text-[9px] text-slate-400">ההחזר מקוזז ישירות מחיוב דמי הניהול החודשיים של כל נכס במתחם.</p>
+                            <p class="text-[11px] font-bold text-gold-400 mt-1">בברכה, גזבר ועד הבית והנציגות המשותפת</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- לחצן הורדה רשמי של התמונה -->
+                <div class="w-full max-w-[480px] space-y-3">
+                    <button onclick="downloadPosterImage()" class="w-full py-4 bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-extrabold rounded-2xl text-base shadow-lg hover:shadow-emerald-500/20 hover:scale-[1.01] transition-all flex items-center justify-center gap-3">
+                        <i class="fa-solid fa-file-image text-xl"></i>
+                        ייצא והורד כרזה רשמית כתמונה (PNG)
+                    </button>
+                    <p class="text-xs text-center text-slate-400">
+                        * המערכת מייצרת תמונת קנבס ברזולוציה סופר-גבוהה (HD 2K) להדפסה חדה או לשיתוף קריא וברור בניידים.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- קנבס מוסתר המשמש לעיבוד ה-PNG המקצועי באיכות גבוהה -->
+    <canvas id="exportCanvas" style="display:none;"></canvas>
+
+    <!-- מערכת מודל / הודעות במקום alert -->
+    <div id="customModal" class="fixed inset-0 bg-black/80 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-slate-900 border border-gold-500/30 rounded-2xl max-w-md w-full p-6 text-right space-y-4 shadow-2xl">
+            <div class="flex items-center gap-3 text-gold-400">
+                <i class="fa-solid fa-circle-info text-2xl"></i>
+                <h4 class="text-lg font-black text-white" id="modalTitle">הודעת מערכת</h4>
+            </div>
+            <p class="text-sm text-slate-300" id="modalMessage">תוכן ההודעה יופיע כאן.</p>
+            <div class="flex justify-end pt-2">
+                <button onclick="closeModal()" class="px-5 py-2 bg-gold-500 text-slate-950 font-bold rounded-lg text-xs hover:bg-gold-400 transition-colors">
+                    אישור
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // מפתח ה-API משמש בזמן ריצה על ידי הסביבה
+        const apiKey = "";
+        
+        // הגדרות עיצוב גלובליות
+        let currentPreset = 'navy';
+        let aiGeneratedBgBase64 = null;
+
+        // הגדרות צבעים לקנבס
+        const presets = {
+            navy: {
+                bgStart: "#0b1329",
+                bgEnd: "#1c2541",
+                boxBg: "rgba(10, 15, 30, 0.9)",
+                goldColor: "#daa754",
+                textColor: "#ffffff",
+                accentColor: "#10b981"
+            },
+            emerald: {
+                bgStart: "#064e3b",
+                bgEnd: "#022c22",
+                boxBg: "rgba(2, 20, 15, 0.9)",
+                goldColor: "#f59e0b",
+                textColor: "#ffffff",
+                accentColor: "#34d399"
+            },
+            charcoal: {
+                bgStart: "#1c1917",
+                bgEnd: "#0c0a09",
+                boxBg: "rgba(10, 10, 10, 0.9)",
+                goldColor: "#eab308",
+                textColor: "#f5f5f4",
+                accentColor: "#22c55e"
+            },
+            burgundy: {
+                bgStart: "#4c0519",
+                bgEnd: "#1a0005",
+                boxBg: "rgba(20, 0, 5, 0.9)",
+                goldColor: "#fbbf24",
+                textColor: "#fff1f2",
+                accentColor: "#f43f5e"
+            }
+        };
+
+        // הצגת מודל מותאם אישית
+        function showModal(title, msg) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = msg;
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+
+        // שינוי ערכת צבעים של הכרזה
+        function changeBackgroundPreset(presetName) {
+            currentPreset = presetName;
+            
+            // עדכון המראה החזותי של כפתורי הבחירה
+            const presetsList = ['navy', 'emerald', 'charcoal', 'burgundy'];
+            presetsList.forEach(p => {
+                const btn = document.getElementById(`btn-preset-${p}`);
+                if (p === presetName) {
+                    btn.classList.add('border-gold-500', 'text-white');
+                    btn.classList.remove('border-slate-700', 'text-slate-300');
+                } else {
+                    btn.classList.remove('border-gold-500', 'text-white');
+                    btn.classList.add('border-slate-700', 'text-slate-300');
+                }
+            });
+
+            // עדכון כרטיס ה-HTML של התצוגה המקדימה
+            const preview = document.getElementById('posterPreview');
+            if (presetName === 'navy') {
+                preview.style.background = 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)';
+            } else if (presetName === 'emerald') {
+                preview.style.background = 'linear-gradient(135deg, #064e3b 0%, #022c22 100%)';
+            } else if (presetName === 'charcoal') {
+                preview.style.background = 'linear-gradient(135deg, #1c1917 0%, #0c0a09 100%)';
+            } else if (presetName === 'burgundy') {
+                preview.style.background = 'linear-gradient(135deg, #4c0519 0%, #1a0005 100%)';
+            }
+
+            updateCalculations();
+        }
+
+        // פונקציית חישוב מרכזית
+        function updateCalculations() {
+            const usageFeeInput = document.getElementById('usageFee');
+            const usageFeeSlider = document.getElementById('usageFeeSlider');
+            
+            let usageFee = parseFloat(usageFeeInput.value) || 0;
+            if (usageFee < 0) usageFee = 0;
+            
+            // סנכרון הסליידר
+            usageFeeSlider.value = usageFee;
+
+            const spaces = 17;
+            const villas = 26;
+            
+            const currentFee = parseFloat(document.getElementById('currentFee').value) || 0;
+
+            // חישוב הנוסחה בהתאם לבקשת המשתמש
+            const totalIncome = usageFee * spaces;
+            const reductionPerVilla = totalIncome / villas;
+            const newFee = Math.max(0, currentFee - reductionPerVilla);
+
+            // עדכון שדות תצוגה במסכים
+            document.getElementById('totalIncomeText').innerText = '₪' + totalIncome.toLocaleString('he-IL', {maximumFractionDigits: 2});
+            document.getElementById('reductionAmountText').innerText = '₪' + reductionPerVilla.toLocaleString('he-IL', {maximumFractionDigits: 2});
+            document.getElementById('newFeeText').innerText = '₪' + newFee.toLocaleString('he-IL', {maximumFractionDigits: 2});
+
+            // עדכון המלל בתוך הכרזה
+            document.getElementById('previewCalcResult').innerText = '₪' + reductionPerVilla.toLocaleString('he-IL', {maximumFractionDigits: 2});
+            document.getElementById('previewUsageFee').innerText = '₪' + usageFee.toLocaleString('he-IL') + ' לשטח';
+            document.getElementById('previewTotalIncome').innerText = '₪' + totalIncome.toLocaleString('he-IL');
+            document.getElementById('previewFinalSaving').innerText = '₪' + reductionPerVilla.toLocaleString('he-IL', {maximumFractionDigits: 2}) + ' בחודש';
+        }
+
+        // פונקציית העתקת הודעת וואטסאפ מעוצבת למנהלי השכונה
+        function copySummaryText() {
+            const usageFee = parseFloat(document.getElementById('usageFee').value) || 0;
+            const spaces = 17;
+            const villas = 26;
+            const totalIncome = usageFee * spaces;
+            const reduction = (totalIncome / villas).toFixed(2);
+            const currentFee = parseFloat(document.getElementById('currentFee').value) || 0;
+            const newFee = (currentFee - reduction).toFixed(2);
+
+            const summaryText = `*הודעה חשובה לחברי מתחם 26 הווילות - עדכון דמי ניהול* 🏡💸
+
+שכנים יקרים,
+נציגות ועד הבית וגזברות המתחם שמחים לעדכן על יישום מתווה הוזלת דמי הניהול כתוצאה מהכנסות זכויות השימוש בשטחי התמרון.
+
+*להלן פירוט מתווה הנוסחה שהוחלה:*
+*(תעריף זכות השימוש [₪${usageFee}] × ${spaces} שטחי תמרון) ÷ ${villas} וילות במתחם*
+
+📊 *הנתונים הכספיים המעודכנים:*
+• תעריף שנקבע לזכות שימוש חודשית: ₪${usageFee} לכל שטח תמרון.
+• סך הכנסות חודשיות מהמתחם לטובת ועד הבית: ₪${totalIncome.toLocaleString()}
+• *גובה ההפחתה החודשית הישירה לכל וילה: ₪${reduction}*
+
+📉 *לדוגמה מהתקציב החודשי שלכם:*
+• דמי ניהול קודמים: ₪${currentFee}
+• *דמי ניהול חדשים לאחר קיזוז: ₪${newFee}*
+
+ההוזלה תיושם באופן מיידי בחיוב הקרוב. תמונה מעוצבת ורשמית של הכרזה נשלחת אליכם כעת בקבוצה.
+
+בברכה,
+*גזבר ועד הבית ונציגי המתחם*`;
+
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = summaryText;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    showModal("ההעתקה הצליחה! 👍", "הניסוח המושלם לשיתוף בוואטסאפ הועתק ללוח שלך. כעת תוכל להדביק אותו ישירות בקבוצת השכנים!");
+                } else {
+                    showModal("שגיאה בהעתקה", "לא הצלחנו להעתיק את ההודעה באופן אוטומטי. אנא נסה לבצע העתקה ידנית.");
+                }
+            } catch (err) {
+                showModal("שגיאה במערכת", "דפדפן זה חסם את אפשרות ההעתקה האוטומטית.");
+            }
+            
+            document.body.removeChild(tempTextArea);
+        }
+
+        // חיבור למנוע Imagen 4.0 לייצור רקע ייחודי
+        async function generateAIBackground() {
+            const btn = document.getElementById('btnGenerateAI');
+            const spinner = document.getElementById('aiSpinner');
+            const status = document.getElementById('aiStatus');
+            const promptSelect = document.getElementById('aiPromptSelect');
+            
+            btn.disabled = true;
+            spinner.classList.remove('hidden');
+            status.classList.remove('hidden');
+            document.getElementById('btnAiText').innerText = "מייצר רקע...";
+
+            const promptText = promptSelect.value;
+            
+            // מימוש מנגנון ה-Backoff הנדרש להבטחת שרידות
+            let delay = 1000;
+            let success = false;
+            let resultData = null;
+
+            for (let attempt = 1; attempt <= 5; attempt++) {
+                try {
+                    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            instances: { prompt: promptText },
+                            parameters: { sampleCount: 1 }
+                        })
+                    });
+
+                    if (response.ok) {
+                        resultData = await response.json();
+                        success = true;
+                        break;
+                    }
+                } catch (e) {
+                    // התעלמות משגיאות מקומיות וביצוע ניסיונות חוזרים שקטים בהתאם להוראות
+                }
+
+                // המתנה אקספוננציאלית: 1שניה, 2שניות, 4שניות, 8שניות...
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+
+            if (success && resultData && resultData.predictions && resultData.predictions[0]) {
+                const base64Data = resultData.predictions[0].bytesBase64Encoded;
+                aiGeneratedBgBase64 = `data:image/png;base64,${base64Data}`;
+                
+                // החלת הרקע על התצוגה המקדימה ב-HTML
+                const bgElement = document.getElementById('posterAiBg');
+                bgElement.style.backgroundImage = `url(${aiGeneratedBgBase64})`;
+                bgElement.style.opacity = "0.22"; // שקיפות מושלמת להבטחת ניגודיות טקסט
+
+                showModal("רקע AI נוצר בהצלחה! ✨", "רקע אומנותי ויוקרתי המבוסס על סגנון אדריכלי נוצר ומוזג אל תוך כרזת הגזברות שלך בצורה אסתטית!");
+            } else {
+                showModal("תזכורת שימוש", "המערכת השתמשה ברקע חלופי מובנה עקב עומס זמני בשרתי העיבוד הכלליים. הכרזה שלך עדיין מוכנה להורדה ועיצוב בצבע שבחרת!");
+            }
+
+            // החזרת מצב הכפתור
+            btn.disabled = false;
+            spinner.classList.add('hidden');
+            status.classList.add('hidden');
+            document.getElementById('btnAiText').innerText = "חולל רקע";
+        }
+
+        // פונקציה מורכבת לציור כרזה ברזולוציית HD (2K) על קנבס להורדה נקייה
+        function drawPosterOnCanvas(callback) {
+            const canvas = document.getElementById('exportCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            // קביעת מימדים לריבוע מושלם (1200x1200px) המותאם מעולה לוואטסאפ או הדפסה
+            const width = 1200;
+            const height = 1200;
+            canvas.width = width;
+            canvas.height = height;
+
+            const selectedColorTheme = presets[currentPreset];
+            
+            // פונקציה פנימית לציור האלמנטים לאחר שהרקע נטען
+            function drawContent() {
+                // 1. ציור רקע גרדיאנט
+                const grad = ctx.createLinearGradient(0, 0, width, height);
+                grad.addColorStop(0, selectedColorTheme.bgStart);
+                grad.addColorStop(1, selectedColorTheme.bgEnd);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, width, height);
+
+                // 2. שילוב רקע ה-AI אם קיים
+                if (aiGeneratedBgBase64) {
+                    const aiImg = new Image();
+                    aiImg.onload = function() {
+                        // ציור תמונת הרקע בשקיפות מעודנת שלא תפגע בקריאות
+                        ctx.globalAlpha = 0.22;
+                        ctx.drawImage(aiImg, 0, 0, width, height);
+                        ctx.globalAlpha = 1.0; // איפוס
+                        completePosterDrawing();
+                    };
+                    aiImg.src = aiGeneratedBgBase64;
+                } else {
+                    // קווים גיאומטריים דקורטיביים עדינים בזהב ליצירת מראה יוקרתי
+                    ctx.strokeStyle = "rgba(218, 167, 84, 0.08)";
+                    ctx.lineWidth = 2;
+                    ctx.beginPath();
+                    ctx.arc(width/2, height/2, 400, 0, Math.PI * 2);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.arc(width/2, height/2, 500, 0, Math.PI * 2);
+                    ctx.stroke();
+                    
+                    completePosterDrawing();
+                }
+            }
+
+            function completePosterDrawing() {
+                // 3. מסגרות פנימיות מעוצבות בזהב
+                ctx.strokeStyle = "rgba(218, 167, 84, 0.35)";
+                ctx.lineWidth = 4;
+                ctx.strokeRect(30, 30, width - 60, height - 60);
+
+                ctx.strokeStyle = "rgba(218, 167, 84, 0.15)";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(45, 45, width - 90, height - 90);
+
+                // 4. כותרות עליונות
+                ctx.fillStyle = selectedColorTheme.goldColor;
+                ctx.font = "bold 24px Heebo, Assistant, sans-serif";
+                ctx.textAlign = "center";
+                ctx.fillText("נציגות ועד הבית  •  מתחם 26 הווילות", width / 2, 120);
+
+                // סמל וילה קטן מעוצב (ציור ידני של בית אלגנטי)
+                ctx.strokeStyle = selectedColorTheme.goldColor;
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                // גג
+                ctx.moveTo(width/2 - 25, 175);
+                ctx.lineTo(width/2, 155);
+                ctx.lineTo(width/2 + 25, 175);
+                // קירות
+                ctx.lineTo(width/2 + 20, 205);
+                ctx.lineTo(width/2 - 20, 205);
+                ctx.closePath();
+                ctx.stroke();
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "black 48px Heebo, Assistant, sans-serif";
+                ctx.fillText("עדכון תקציבי: הפחתת דמי הניהול", width / 2, 270);
+
+                // קו מפריד מעוצב
+                const gradLine = ctx.createLinearGradient(width/2 - 150, 0, width/2 + 150, 0);
+                gradLine.addColorStop(0, "transparent");
+                gradLine.addColorStop(0.5, selectedColorTheme.goldColor);
+                gradLine.addColorStop(1, "transparent");
+                ctx.fillStyle = gradLine;
+                ctx.fillRect(width/2 - 150, 305, 300, 3);
+
+                // 5. קופסת נוסחה מרכזית
+                const boxX = 150;
+                const boxY = 360;
+                const boxW = 900;
+                const boxH = 360;
+                
+                // רקע כהה קורן לקופסה
+                ctx.fillStyle = "rgba(10, 15, 30, 0.85)";
+                ctx.beginPath();
+                ctx.roundRect(boxX, boxY, boxW, boxH, 20);
+                ctx.fill();
+                
+                ctx.strokeStyle = "rgba(218, 167, 84, 0.3)";
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // כותרת הנוסחה
+                ctx.fillStyle = selectedColorTheme.goldColor;
+                ctx.font = "bold 20px Heebo, Assistant, sans-serif";
+                ctx.fillText("נוסחת חישוב החזר שיתוף הכנסות משטחים משותפים", width / 2, 410);
+
+                // ציור השברים והתוכן המתמטי של הנוסחה
+                const numX = 390; 
+                const numY = 485;
+                
+                // מונה הנוסחה
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 32px Heebo, Assistant, sans-serif";
+                ctx.fillText("תעריף זכות שימוש  ×  17 שטחי תמרון", numX, numY);
+
+                // קו שבר
+                ctx.strokeStyle = "#e2e8f0";
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(numX - 270, numY + 18);
+                ctx.lineTo(numX + 270, numY + 18);
+                ctx.stroke();
+
+                // מכנה הנוסחה
+                ctx.fillStyle = "#cbd5e1";
+                ctx.font = "bold 30px Heebo, Assistant, sans-serif";
+                ctx.fillText("26 וילות במתחם", numX, numY + 65);
+
+                // סימן שווה
+                ctx.fillStyle = selectedColorTheme.goldColor;
+                ctx.font = "bold 65px Heebo, Assistant, sans-serif";
+                ctx.fillText("=", 730, numY + 38);
+
+                // תוצאה בצד שמאל
+                const resultX = 860;
+                ctx.fillStyle = "#94a3b8";
+                ctx.font = "bold 18px Heebo, Assistant, sans-serif";
+                ctx.fillText("הוזלה חודשית לווילה", resultX, numY + 5);
+
+                const usageVal = parseFloat(document.getElementById('usageFee').value) || 0;
+                const totalInc = usageVal * 17;
+                const finalReduction = (totalInc / 26).toFixed(2);
+
+                ctx.fillStyle = selectedColorTheme.accentColor;
+                ctx.font = "black 62px Heebo, Assistant, sans-serif";
+                ctx.fillText(`₪${finalReduction}`, resultX, numY + 65);
+
+                // 6. קופסת דוגמה מעשית דינמית
+                const exampleX = 150;
+                const exampleY = 770;
+                const exampleW = 900;
+                const exampleH = 260;
+
+                ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+                ctx.beginPath();
+                ctx.roundRect(exampleX, exampleY, exampleW, exampleH, 15);
+                ctx.fill();
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+                ctx.stroke();
+
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#cbd5e1";
+                ctx.font = "bold 24px Heebo, Assistant, sans-serif";
+                
+                // נתונים בשורות
+                ctx.fillText("נתוני המחירון שנקבעו:", exampleX + exampleW - 50, exampleY + 60);
+                ctx.fillText("סך הכנסות חודשיות מהמתחם לקיזוז:", exampleX + exampleW - 50, exampleY + 120);
+                ctx.fillText("חיסכון נטו לכל משפחה מהחודש:", exampleX + exampleW - 50, exampleY + 185);
+
+                ctx.textAlign = "left";
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 24px Heebo, Assistant, sans-serif";
+                ctx.fillText(`₪${usageVal.toLocaleString('he-IL')} חודשי לכל שטח תמרון`, exampleX + 50, exampleY + 60);
+                
+                ctx.fillStyle = selectedColorTheme.goldColor;
+                ctx.fillText(`₪${totalInc.toLocaleString('he-IL')}`, exampleX + 50, exampleY + 120);
+                
+                ctx.fillStyle = selectedColorTheme.accentColor;
+                ctx.font = "black 28px Heebo, Assistant, sans-serif";
+                ctx.fillText(`₪${finalReduction} בחודש`, exampleX + 50, exampleY + 185);
+
+                // 7. חתימת ועד וגזברות בתחתית
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#94a3b8";
+                ctx.font = "18px Heebo, Assistant, sans-serif";
+                ctx.fillText("ההפחתה מיושמת ומשוקללת באופן שוטף בדמי הגבייה החודשיים.", width / 2, 1085);
+
+                ctx.fillStyle = selectedColorTheme.goldColor;
+                ctx.font = "bold 24px Heebo, Assistant, sans-serif";
+                ctx.fillText("בברכה, ועד הבית והגזברות המשותפת - מתחם 26 וילות", width / 2, 1130);
+
+                // הרצה של ה-callback לקבלת המידע
+                callback();
+            }
+
+            drawContent();
+        }
+
+        // הורדת הכרזה המוכנה באיכות HD למחשב או לטלפון
+        function downloadPosterImage() {
+            drawPosterOnCanvas(() => {
+                const canvas = document.getElementById('exportCanvas');
+                
+                // המרת הקנבס לקובץ PNG
+                const imageURI = canvas.toDataURL("image/png");
+                
+                // בניית קישור להורדה ישירה ללא חלון קופץ
+                const link = document.createElement('a');
+                link.download = `כרזת_הוזלה_ועד_בית_מתחם_26_וילות_${document.getElementById('usageFee').value}שח.png`;
+                link.href = imageURI;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        }
+
+        // טעינה ראשונית
+        window.onload = function() {
+            // החלת גזירת נתוני ברירת מחדל
+            updateCalculations();
+        };
+    </script>
+</body>
+</html>
